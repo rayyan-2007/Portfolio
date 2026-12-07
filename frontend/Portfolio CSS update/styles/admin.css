@@ -1,0 +1,110 @@
+/* ===== Admin page (messages) =====
+   File: styles/admin.css */
+
+.admin-page {
+  width: min(860px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 36px 0 90px;
+}
+
+.admin-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.admin-login {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  max-width: 420px;
+  margin: 70px auto 0;
+  padding: 34px 28px;
+  text-align: center;
+}
+
+.admin-login p {
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.admin-list h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-size: 30px;
+}
+
+.count {
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 800;
+  background: var(--tint);
+  border: 1px solid var(--border-strong);
+}
+
+.count.new {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: transparent;
+}
+
+.empty {
+  padding: 30px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.msg {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 20px 22px;
+}
+
+.msg.unread {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+.msg header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.msg header div {
+  display: grid;
+}
+
+.msg header a {
+  color: var(--primary);
+  font-size: 13.5px;
+}
+
+.msg time {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.msg p {
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--ink);
+}
+
+.msg footer {
+  display: flex;
+  gap: 10px;
+}

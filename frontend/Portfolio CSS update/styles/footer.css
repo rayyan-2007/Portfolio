@@ -1,0 +1,54 @@
+/* ===== Footer and server status =====
+   File: styles/footer.css */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(1180px, calc(100% - 32px));
+  margin: 90px auto 0;
+  padding: 24px 0 34px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.footer-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.api-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--subtle);
+}
+
+.api-dot.up {
+  background: var(--ok);
+  box-shadow: 0 0 10px var(--ok);
+}
+
+.api-dot.down {
+  background: var(--bad);
+  box-shadow: 0 0 10px var(--bad);
+}
+
+.lock {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-left: 6px;
+  border-radius: 8px;
+  opacity: 0.5;
+}
+
+.lock:hover {
+  opacity: 1;
+  background: var(--tint);
+}

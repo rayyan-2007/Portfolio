@@ -18,8 +18,8 @@ export const PROFILE = {
   roles: [
     "Frontend Developer",
     "React Developer",
-    "Full-stack builder",
-    "UI and theme lover",
+    "Node.js and Express builder",
+    "Full-stack project builder",
   ],
   location: "Chennai, Tamil Nadu",
   email: "mrefxeditz@gmail.com",
@@ -37,7 +37,7 @@ export const PROFILE = {
   ],
   stats: [
     { value: "5+", label: "Projects built" },
-    { value: "9", label: "UI themes made" },
+    { value: "15+", label: "Technologies used" },
     { value: "Full", label: "Stack skills" },
     { value: "2027", label: "BCA graduate" },
   ],

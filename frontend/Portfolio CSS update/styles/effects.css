@@ -1,0 +1,177 @@
+/* ===== Effects: particles, cursor light, 3D tilt, and the Glow / Glass / Aurora / Motion settings =====
+   File: styles/effects.css */
+
+.particles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, var(--glow-green), transparent 62%);
+  transition: opacity 0.5s;
+  will-change: transform;
+}
+
+.cursor-glow.show {
+  opacity: 0.2;
+}
+
+.tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.25s ease-out,
+    box-shadow 0.35s;
+  will-change: transform;
+}
+
+@property --ang {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:root[data-glow="off"] .btn.primary,
+:root[data-glow="off"] .ic,
+:root[data-glow="off"] .logo-mark,
+:root[data-glow="off"] .dock-btn,
+:root[data-glow="off"] .chip,
+:root[data-glow="off"] .progress,
+:root[data-glow="off"] .avatar-ring,
+:root[data-glow="off"] .ticks li::before,
+:root[data-glow="off"] .dot {
+  box-shadow: none;
+  filter: none;
+}
+
+:root[data-glow="off"] .spot:hover::before {
+  opacity: 0;
+}
+
+:root[data-glow="off"] .spot::after,
+:root[data-glow="off"] .orb,
+:root[data-glow="off"] .cursor-glow,
+:root[data-glow="off"] .scroll-hint span,
+:root[data-glow="off"] .caret {
+  display: none;
+}
+
+:root[data-glow="off"] .section-head::after,
+:root[data-glow="off"] .tl-item::before,
+:root[data-glow="off"] .marquee-chip:hover {
+  box-shadow: none;
+}
+
+:root[data-glow="strong"] .cursor-glow.show {
+  opacity: 0.34;
+}
+
+:root[data-glow="strong"] .orb {
+  opacity: 0.8;
+}
+
+:root[data-glow="strong"] .glass {
+  border-color: var(--ring);
+  box-shadow:
+    inset 0 1px 0 var(--highlight),
+    0 0 0 1px var(--ring),
+    0 0 36px -10px var(--glow-green),
+    var(--shadow-md);
+}
+
+:root[data-glow="strong"] .btn.primary,
+:root[data-glow="strong"] .dock-btn {
+  box-shadow:
+    0 0 26px var(--glow-green),
+    0 12px 30px -8px var(--glow-green);
+}
+
+:root[data-glow="strong"] .spot:hover::before {
+  opacity: 0.4;
+}
+
+:root[data-glow="strong"] .hero h1,
+:root[data-glow="strong"] .section-head h2 {
+  text-shadow: 0 0 34px var(--glow-green);
+}
+
+:root[data-glow="strong"] .ic,
+:root[data-glow="strong"] .logo-mark {
+  box-shadow: 0 0 22px var(--glow-green);
+}
+
+:root[data-glass="off"] .glass,
+:root[data-glass="off"] .lightbox,
+:root[data-glass="off"] .shot-cap {
+  background: var(--surface-solid);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+:root[data-glass="off"] .orb {
+  opacity: 0.35;
+}
+
+:root[data-aurora="off"] body::before {
+  display: none;
+}
+
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+:root[data-motion="off"] .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+:root[data-motion="off"] .tilt {
+  transform: none;
+}
+
+:root[data-motion="off"] .marquee-track {
+  animation: none !important;
+  flex-wrap: wrap;
+  width: auto;
+  justify-content: center;
+}
+
+:root[data-motion="off"] .spot::after {
+  opacity: 0.5;
+}
+
+@media (hover: none) {
+  .cursor-glow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

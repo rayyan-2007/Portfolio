@@ -1,0 +1,412 @@
+/* ===== UI kit: glass cards, spotlight, buttons, tags, icons, reveal, section titles, form fields =====
+   File: styles/ui.css */
+
+.glass {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow:
+    var(--shadow-sm),
+    inset 0 1px 0 var(--highlight),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+.spot {
+  overflow: hidden;
+}
+
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    var(--glow-green),
+    transparent 62%
+  );
+  transition: opacity 0.35s;
+}
+
+.spot:hover::before {
+  opacity: 0.22;
+}
+
+.spot > * {
+  position: relative;
+  z-index: 1;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 14.5px;
+  white-space: nowrap;
+  transition:
+    transform 0.2s,
+    box-shadow 0.25s,
+    background 0.25s,
+    border-color 0.25s;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.btn.primary {
+  color: var(--on-primary);
+  background: var(--grad-primary);
+  box-shadow: 0 10px 26px -10px var(--glow-green);
+}
+
+.btn.primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn.primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+}
+
+.btn.primary:hover::after {
+  animation: sweep 0.9s ease;
+}
+
+.btn.primary.pulse {
+  animation: btn-pulse 2.8s ease-in-out infinite;
+}
+
+.btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -10px var(--glow-green);
+}
+
+.btn.ghost {
+  background: var(--field);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.btn.ghost:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+.btn.sm {
+  padding: 8px 14px;
+  font-size: 13px;
+  border-radius: 11px;
+}
+
+.btn.danger:hover {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--field);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+}
+
+.pill.sm {
+  padding: 4px 11px;
+  font-size: 11.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: transparent;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 10px var(--ok);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--tint);
+  border: 1px solid var(--border);
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+
+.tag:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+.ic {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  color: var(--on-primary);
+  background: var(--grad-primary);
+  box-shadow: 0 8px 22px -8px var(--glow-green);
+}
+
+.ic.sm {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+}
+
+.ic.big {
+  width: 54px;
+  height: 54px;
+}
+
+.section {
+  padding: 84px 0 12px;
+}
+
+.section-head {
+  margin-bottom: 36px;
+}
+
+.kicker {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.section-head h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.15;
+  max-width: 18ch;
+}
+
+.grad {
+  background: linear-gradient(
+    100deg,
+    var(--primary),
+    var(--accent),
+    var(--primary)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 5s linear infinite;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.small {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 13px 15px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--border-strong);
+  border-radius: 13px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--subtle);
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+.spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: conic-gradient(
+    from var(--ang),
+    transparent 0 55%,
+    var(--primary) 72%,
+    var(--accent) 88%,
+    transparent 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  transition: opacity 0.4s;
+  animation: ang 5s linear infinite;
+}
+
+.spot:hover::after {
+  opacity: 0.95;
+}
+
+.section-head::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 3px;
+  margin-top: 16px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--primary));
+  box-shadow: 0 0 14px var(--glow-green);
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+}
+
+.section-head.in::after {
+  width: 84px;
+}
+
+.reveal.in .tag {
+  animation: pop-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--t, 0) * 45ms + 250ms);
+}
+
+@keyframes sweep {
+  to {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes btn-pulse {
+  50% {
+    box-shadow:
+      0 0 0 8px transparent,
+      0 14px 40px -6px var(--glow-green);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+@keyframes ang {
+  to {
+    --ang: 360deg;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.85);
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-top: 64px;
+  }
+}

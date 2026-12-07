@@ -1,0 +1,42 @@
+/* ===== Skills section =====
+   File: styles/skills.css */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.skill-card {
+  display: grid;
+  gap: 14px;
+  padding: 26px;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+
+.skill-card:hover {
+  translate: 0 -4px;
+  box-shadow: var(--shadow-md);
+}
+
+.skill-card h3 {
+  font-size: 22px;
+}
+
+.skill-card.reveal {
+  transition:
+    opacity 0.7s ease calc(var(--i, 0) * 110ms),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 110ms),
+    translate 0.3s ease,
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+
+@media (max-width: 640px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}

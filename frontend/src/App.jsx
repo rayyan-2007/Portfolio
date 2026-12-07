@@ -35,6 +35,22 @@ import {
   useScrollProgress,
   useTyping,
 } from "./hooks.js";
+// ----- Styles (order matters: keep effects.css last) -----
+import "./styles/Themes.css";
+import "./styles/Base.css";
+import "./styles/Ui.css";
+import "./styles/Nav.css";
+import "./styles/Hero.css";
+import "./styles/About.css";
+import "./styles/Skills.css";
+import "./styles/Projects.css";
+import "./styles/Journey.css";
+import "./styles/Contact.css";
+import "./styles/Footer.css";
+import "./styles/ThemePanel.css";
+import "./styles/Lightbox.css";
+import "./styles/Admin.css";
+import "./styles/Effects.css";
 import ThemePanel from "./components/ThemePanel.jsx";
 import Contact from "./components/Contact.jsx";
 import Admin from "./components/Admin.jsx";

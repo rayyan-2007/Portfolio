@@ -1,0 +1,156 @@
+/* ===== Appearance panel (theme cards and effect switches) =====
+   File: styles/theme-panel.css */
+
+.theme-dock {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.dock-btn {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  border: 0;
+  color: var(--on-primary);
+  background: var(--grad-primary);
+  box-shadow: 0 12px 30px -8px var(--glow-green);
+  transition: transform 0.2s;
+}
+
+.dock-btn:hover {
+  transform: translateY(-3px) rotate(-8deg);
+}
+
+.theme-panel {
+  width: min(360px, calc(100vw - 36px));
+  max-height: calc(100vh - 110px);
+  overflow: auto;
+  padding: 18px;
+  border-radius: 22px;
+  background: var(--glass);
+  box-shadow: var(--shadow-lg);
+  animation: pop 0.25s ease;
+}
+
+.tp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.tp-head h3 {
+  font-size: 19px;
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.theme-card {
+  display: grid;
+  gap: 3px;
+  padding: 8px;
+  text-align: left;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--field);
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.theme-card:hover {
+  transform: translateY(-2px);
+}
+
+.theme-card.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+.swatch {
+  display: block;
+  height: 38px;
+  margin-bottom: 4px;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.t-name {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.t-mode {
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.fx-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.fx-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fx-row b {
+  display: block;
+  font-size: 13.5px;
+}
+
+.fx-row small {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--tint);
+  border: 1px solid var(--border);
+}
+
+.seg button {
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.seg button.on {
+  color: var(--on-primary);
+  background: var(--grad-primary);
+  box-shadow: 0 4px 12px -4px var(--glow-green);
+}
+
+@media (max-width: 640px) {
+  .theme-dock {
+    right: 12px;
+    bottom: 12px;
+  }
+}
